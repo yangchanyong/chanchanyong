@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="운영 환경의 문제를 구조·자동화·검증으로 해결하는 백엔드 개발자 양찬용의 포트폴리오입니다.">
-    <title>[양찬용] 운영 환경의 문제를 구조·자동화·검증으로 해결하는 백엔드 개발자</title>
+    <meta name="description" content="Java/Spring 서비스를 설계부터 운영까지 책임지는 백엔드 개발자 양찬용의 포트폴리오입니다.">
+    <title>[양찬용] Java/Spring 서비스를 설계부터 운영까지 책임지는 백엔드 개발자</title>
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.chanyongyang.com/">
@@ -162,6 +162,8 @@
                 font-size: 20.5pt !important;
                 letter-spacing: -0.02em !important;
             }
+            /* 인쇄에서도 제목 첫 줄 뒤에서 줄을 바꿔 "개발자"만 떨어지지 않게 함 */
+            h1 br { display: inline !important; }
             h2 { font-size: 16pt !important; }
             h3 { font-size: 13pt !important; }
             h4 { font-size: 11.5pt !important; }
@@ -201,7 +203,6 @@
                 page-break-before: always;
             }
             /* Chrome 인쇄 시 카드 헤더만 앞 페이지에 남는 orphan split 방지 */
-            #work-legacy,
             #ark,
             #control-center,
             #ark-mcp {
@@ -210,12 +211,51 @@
             }
 
             /* 카드 첫 라벨/헤더는 본문과 함께 이동 */
-            #work-legacy > span,
-            #work-legacy > h4,
             #ark > .flex > div:first-child > div:first-child {
                 break-after: avoid !important;
                 page-break-after: avoid !important;
             }
+            /* 회사 경력 카드: 제목과 기간·역할을 한 줄에 둔다 (인쇄 폭에서는 md 분기가 적용되지 않음) */
+            .work-card-head {
+                flex-direction: row !important;
+                justify-content: space-between !important;
+                align-items: flex-start !important;
+                gap: 0.75rem !important;
+                margin-bottom: 0.5rem !important;
+            }
+            .work-card-head .work-meta {
+                align-items: flex-end !important;
+                text-align: right;
+            }
+            .work-meta,
+            .work-meta span { font-size: 8.7pt !important; }
+
+            /* 회사 경력은 A4 2쪽: 1쪽(인트라넷 이관 · 배포 자동화), 2쪽(LMS · 짧은 항목 3개 · 그 밖의 작업) */
+            #work-lms {
+                break-before: page;
+                page-break-before: always;
+            }
+            .work-mini-grid {
+                display: grid !important;
+                grid-template-columns: 1fr !important;
+                gap: 0.5rem !important;
+            }
+            .work-mini { padding: 0.6rem 1rem !important; }
+            .work-mini-head {
+                display: flex !important;
+                flex-wrap: wrap;
+                align-items: baseline;
+                column-gap: 0.6rem;
+                margin-bottom: 0.3rem !important;
+            }
+            .work-mini-head > span { flex-basis: 100%; }
+            .work-mini-head h4 { margin-top: 0.1rem !important; }
+            .work-mini-head .work-meta {
+                margin-top: 0 !important;
+                margin-left: auto;
+            }
+            .work-mini ul > li + li,
+            #work-etc ul > li + li { margin-top: 0.2rem !important; }
             #control-center > .flex,
             #ark-mcp > .flex {
                 break-inside: avoid;
@@ -224,6 +264,17 @@
 
             #projects .project-card {
                 padding: 1rem !important;
+            }
+            /* ARK 구성 상자 4개는 인쇄에서 2열 2줄로 둔다 */
+            .ark-stack-grid {
+                display: grid !important;
+                grid-template-columns: 1fr 1fr !important;
+                gap: 0.5rem !important;
+            }
+            .ark-stack-grid > div { padding: 0.6rem 0.8rem !important; }
+            .ark-stack-grid h4 {
+                font-size: 10.5pt !important;
+                margin-bottom: 0.2rem !important;
             }
             #projects .project-card > .flex {
                 gap: 1rem !important;
@@ -296,12 +347,12 @@
             </h2>
             <p class="text-2xl md:text-3xl font-bold text-white">양찬용 <span class="text-base md:text-lg font-medium text-slate-500 ml-1">Yang Chan-yong</span></p>
             <h1 class="text-4xl md:text-6xl font-bold text-white leading-tight break-keep">
-                운영 환경의 문제를<br class="hidden md:block">
-                <span class="gradient-text">구조·자동화·검증으로 해결하는</span> 백엔드 개발자
+                Java/Spring 서비스를<br class="hidden md:block">
+                <span class="gradient-text">설계부터 운영까지 책임지는</span> 백엔드 개발자
             </h1>
             <div class="space-y-3 text-lg md:text-xl text-slate-400 leading-relaxed max-w-4xl">
-                <p>Java/Spring Boot 서비스를 직접 운영하는 서버에 배포하고 운영하는 백엔드 개발자입니다. 실무로는 약 3년간 PHP/CodeIgniter, Classic ASP 기반의 상용 시스템을 운영·개선하며 레거시 전환, DB 환경 변경, 외부 API 연동, OAuth 공통화와 CI/CD 자동화를 경험했습니다.</p>
-                <p>자체 서버 ARK에서는 Spring Boot 서비스와 AI 연동용 MCP 서버를 OAuth·TOTP·감사 로그로 경계를 잡아 설계·배포·운영하고, 회사에서는 PHP 기반 시스템을 담당하고 있습니다.</p>
+                <p>Java/Spring Boot 서비스를 직접 운영하는 서버에 배포하고 운영하는 백엔드 개발자입니다. 실무로는 약 3년간 PHP/CodeIgniter 기반의 상용 시스템을 개발·운영하며 Classic ASP·MSSQL 시스템의 이관, 넘겨받은 LMS의 이관·개편, 소셜 로그인 공통 모듈 개발, 개발 서버 CI/CD 자동화를 맡았습니다.</p>
+                <p>자체 서버 ARK에서는 Spring Boot 서비스와 AI 연동용 MCP 서버를 OAuth·TOTP·감사 로그로 경계를 잡아 설계·배포·운영하고 Prometheus·Grafana로 모니터링하며, 회사에서는 PHP 기반 시스템을 담당하고 있습니다.</p>
                 <p>애플리케이션 코드에만 머무르지 않고 데이터베이스, 컨테이너, Reverse Proxy, Network까지 문제의 계층을 좁혀가며 원인을 찾는 방식을 중요하게 생각합니다.</p>
             </div>
 
@@ -335,14 +386,14 @@
                         <h3 class="text-white font-bold text-xl">회사 실무</h3>
                         <span class="text-xs font-bold text-primary border border-primary/30 bg-primary/10 rounded-full px-3 py-1">PHP / CODEIGNITER</span>
                     </div>
-                    <p class="text-slate-400 leading-relaxed">PHP · CodeIgniter · Classic ASP · MySQL · MSSQL · GitLab CI/CD · GitLab Runner · Jenkins · Linux · AWS EC2 · AWS S3 · OAuth · Meta API · Google API</p>
+                    <p class="text-slate-400 leading-relaxed">PHP · CodeIgniter · Classic ASP · MySQL · MSSQL · GitLab CI/CD · GitLab Runner · Jenkins · Linux · AWS EC2 · AWS S3 · OAuth</p>
                 </div>
                 <div class="bg-dark/50 p-6 rounded-xl border border-slate-800 print-avoid">
                     <div class="flex items-center justify-between gap-4 mb-4">
                         <h3 class="text-white font-bold text-xl">개인 프로젝트 · 자체 서버</h3>
                         <span class="text-xs font-bold text-primary border border-primary/30 bg-primary/10 rounded-full px-3 py-1">JAVA / SPRING</span>
                     </div>
-                    <p class="text-slate-400 leading-relaxed">Java · Spring Boot · Spring Security · Spring Data JPA · PostgreSQL · Flyway · Docker · Nginx · Self-Managed GitLab · GitLab Runner · Container Registry · S3-Compatible Object Storage · Spring AI (MCP)</p>
+                    <p class="text-slate-400 leading-relaxed">Java · Spring Boot · Spring Security · Spring Data JPA · PostgreSQL · Flyway · Docker · Nginx · Self-Managed GitLab · GitLab Runner · Container Registry · S3-Compatible Object Storage · Spring AI (MCP) · Prometheus · Grafana · Loki</p>
                 </div>
             </div>
         </div>
@@ -376,74 +427,117 @@
                         </div>
                         <span class="text-slate-500 font-medium">2023.12 ~ 현재</span>
                     </div>
-                    <p class="mt-5 text-slate-400 max-w-4xl">PHP/CodeIgniter와 Classic ASP 기반의 사내 시스템을 운영·개선하며 시스템 전환, 데이터베이스 환경 변경, 외부 API 연동 및 업무 자동화를 담당했습니다.</p>
+                    <p class="mt-5 text-slate-400 max-w-4xl">교육 회사의 자체 서비스(온라인 강의 사이트, 오프라인 학원 인트라넷)를 PHP CodeIgniter와 MySQL로 개발·운영합니다. 다른 곳에서 만들어진 시스템을 넘겨받아 자사 환경으로 이관하는 프로젝트를 두 차례 수행했고, 개발 서버 배포 자동화를 단독으로 구축했습니다.</p>
                 </div>
 
                 <div class="mt-8 space-y-6">
-                                        <article class="project-card work-card bg-card p-6 rounded-xl border border-slate-700/50 hover:border-slate-500 transition-all" id="work-api">
-                        <span class="text-xs font-bold text-primary tracking-widest">API / AUTOMATION</span>
-                        <h4 class="text-xl font-bold text-white mt-1 mb-4">Meta / Google API 기반 마케팅 데이터 자동화</h4>
-                        <ul class="list-disc list-inside space-y-2 text-slate-400">
-                            <li>Meta / Google 광고 API를 연동하여 광고 성과 데이터 자동 수집</li>
-                            <li>ROAS / ROI 데이터를 사내 Intranet에서 조회할 수 있도록 구현</li>
-                            <li>Meta 수강생 신청 시스템과 사내 상담 시스템 연동</li>
-                            <li>Meta 상담신청 CSV 일괄 등록(키값 중복 방지 · 임시저장 후 검수) — 2026.09 기준 <strong class="text-slate-200">약 8,900건</strong> 등록</li>
-                        </ul>
-                        <p class="mt-4 text-slate-300">광고 데이터를 직접 확인하거나 상담 정보를 반복 입력하던 업무 일부를 시스템으로 전환했습니다.</p>
-                        <button onclick="openModal('workApi')" class="mt-5 text-sm text-primary hover:text-emerald-400 font-bold flex items-center gap-2 transition-colors print:hidden">상세 경험 보기 <i class="fa-solid fa-arrow-right"></i></button>
-                        <div class="print-only mt-5 pt-5 border-t border-slate-200 text-sm" data-print-detail="workApi"></div>
-                    </article>
-
-                    <article class="project-card work-card bg-card p-6 rounded-xl border border-slate-700/50 hover:border-slate-500 transition-all" id="work-cicd">
-                        <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-4">
-                            <div>
-                                <span class="text-xs font-bold text-primary tracking-widest">DELIVERY</span>
-                                <h4 class="text-xl font-bold text-white mt-1">GitLab CI/CD 기반 개발 서버 배포 자동화</h4>
-                            </div>
-                            <span class="shrink-0 bg-primary/10 text-primary border border-primary/30 rounded-full px-3 py-1 text-sm font-bold">최대 약 3분 → 약 10~12초</span>
-                        </div>
-                        <p class="text-slate-300 mb-4">기존 Jenkins 중심의 개발 서버 배포 프로세스를 분석하고 GitLab CI/CD와 GitLab Runner 기반 Pipeline을 구축했습니다.</p>
-                        <ul class="list-disc list-inside space-y-2 text-slate-400">
-                            <li>변경된 파일을 감지하여 필요한 범위만 배포하도록 Script 구성</li>
-                            <li>Runner 실행 환경 구성 및 SSL 인증서·파일 권한 관련 배포 문제 해결</li>
-                            <li>반복적인 개발·검증 과정에서 발생하던 배포 대기 시간을 단축</li>
-                        </ul>
-                        <button onclick="openModal('workCicd')" class="mt-5 text-sm text-primary hover:text-emerald-400 font-bold flex items-center gap-2 transition-colors print:hidden">상세 경험 보기 <i class="fa-solid fa-arrow-right"></i></button>
-                        <div class="print-only mt-5 pt-5 border-t border-slate-200 text-sm" data-print-detail="workCicd"></div>
-                    </article>
-
                     <article class="project-card work-card bg-card p-6 rounded-xl border border-slate-700/50 hover:border-slate-500 transition-all" id="work-legacy">
-                        <span class="text-xs font-bold text-primary tracking-widest">LEGACY</span>
-                        <h4 class="text-xl font-bold text-white mt-1 mb-3">Classic ASP → PHP CodeIgniter 시스템 전환</h4>
-                        <p class="text-slate-300 mb-4">5인 개발팀의 백엔드 담당으로 Classic ASP 기반 계열사 시스템을 PHP CodeIgniter MVC 구조로 전환하는 작업에 참여했습니다.</p>
+                        <div class="work-card-head flex flex-col md:flex-row md:items-start md:justify-between gap-2 md:gap-4 mb-4">
+                            <div>
+                                <span class="text-xs font-bold text-primary tracking-widest">LEGACY MIGRATION</span>
+                                <h4 class="text-xl font-bold text-white mt-1">계열 학원 관리 시스템의 자사 인트라넷 이관</h4>
+                            </div>
+                            <span class="work-meta shrink-0 text-sm text-slate-500 font-medium">2025.12 ~ 2026.02 · 개발 5인</span>
+                        </div>
+                        <p class="text-slate-300 mb-4">계열 학원이 따로 쓰던 학원 관리 시스템(Classic ASP·MSSQL)을 자사 인트라넷(PHP CodeIgniter·MySQL)으로 옮기는 프로젝트에서 <strong class="text-slate-200">메뉴 41개 중 15개</strong>를 맡았습니다.</p>
                         <ul class="list-disc list-inside space-y-2 text-slate-400">
-                            <li>담당 기능을 Controller / Model / View 구조에 맞게 재구성</li>
-                            <li>MSSQL Query 및 Stored Procedure를 MySQL 환경에 맞게 변환</li>
-                            <li>하드코딩된 레거시 SQL을 유지보수가 용이한 형태로 개선</li>
-                            <li>IDC 파일 서버 기반 데이터를 AWS S3 Object Storage로 이전하는 작업에 참여</li>
+                            <li>기존 시스템의 메뉴 구조와 화면을 그대로 유지하면서, 담당 메뉴를 자사 인트라넷(CodeIgniter) 안에 다시 구현</li>
+                            <li>담당 메뉴의 ASP 파일과 프로시저·뷰에 있던 MSSQL 쿼리를 MySQL 쿼리로 옮김</li>
+                            <li>담당 메뉴: 취업률 현황 통계, 권한별·관리자별 메뉴 권한 관리 등</li>
                         </ul>
                         <button onclick="openModal('workLegacy')" class="mt-5 text-sm text-primary hover:text-emerald-400 font-bold flex items-center gap-2 transition-colors print:hidden">상세 경험 보기 <i class="fa-solid fa-arrow-right"></i></button>
                         <div class="print-only mt-5 pt-5 border-t border-slate-200 text-sm" data-print-detail="workLegacy"></div>
                     </article>
 
-                    <article class="project-card work-card bg-card p-6 rounded-xl border border-slate-700/50 hover:border-slate-500 transition-all" id="work-auth">
-                        <span class="text-xs font-bold text-primary tracking-widest">AUTH / MAINTAINABILITY</span>
-                        <h4 class="text-xl font-bold text-white mt-1 mb-4">OAuth 인증 공통화 및 레거시 입력값 검증 로직 정리</h4>
+                    <article class="project-card work-card bg-card p-6 rounded-xl border border-slate-700/50 hover:border-slate-500 transition-all" id="work-cicd">
+                        <div class="work-card-head flex flex-col md:flex-row md:items-start md:justify-between gap-2 md:gap-4 mb-4">
+                            <div>
+                                <span class="text-xs font-bold text-primary tracking-widest">DELIVERY</span>
+                                <h4 class="text-xl font-bold text-white mt-1">GitLab CI/CD 기반 개발 서버 배포 자동화</h4>
+                            </div>
+                            <div class="work-meta shrink-0 flex flex-col md:items-end gap-2">
+                                <span class="text-sm text-slate-500 font-medium">2026.01 · 단독</span>
+                                <span class="self-start md:self-auto bg-primary/10 text-primary border border-primary/30 rounded-full px-3 py-1 text-sm font-bold">최대 약 3분 → 약 10~12초</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-300 mb-4">Jenkins 배포가 무겁고 오래 걸려, 회의에서 소개한 GitLab CI/CD를 개발 서버에 먼저 적용하기로 하고 GitLab Runner 기반 Pipeline을 단독으로 구축했습니다.</p>
                         <ul class="list-disc list-inside space-y-2 text-slate-400">
-                            <li>Naver / Kakao / Facebook OAuth 로그인 로직을 공통 Module로 구성</li>
-                            <li>프로젝트별로 분산된 입력값 검증 로직 공통화</li>
-                            <li>기존 Legacy 파일에 공통 검증 로직 적용</li>
-                            <li>사업부별 반복 Business Logic 정리</li>
+                            <li>전체 파일을 교체하면 배포 계정과 기존 디렉터리의 소유 계정이 달라 권한 오류가 반복되어, 변경된 파일만 감지해 수정·추가·삭제를 반영하는 방식으로 설계</li>
+                            <li>가장 오래 걸리던 프로젝트의 배포 시간이 약 3분에서 약 10~12초로 단축</li>
+                            <li>공통 CI 템플릿으로 12개 프로젝트에 같은 방식 적용</li>
                         </ul>
-                        <p class="mt-4 text-slate-300">여러 프로젝트에서 반복 구현되던 인증 및 입력값 처리 방식의 유지보수 기준을 정리했습니다.</p>
-                        <button onclick="openModal('workAuth')" class="mt-5 text-sm text-primary hover:text-emerald-400 font-bold flex items-center gap-2 transition-colors print:hidden">상세 경험 보기 <i class="fa-solid fa-arrow-right"></i></button>
-                        <div class="print-only mt-5 pt-5 border-t border-slate-200 text-sm" data-print-detail="workAuth"></div>
+                        <button onclick="openModal('workCicd')" class="mt-5 text-sm text-primary hover:text-emerald-400 font-bold flex items-center gap-2 transition-colors print:hidden">상세 경험 보기 <i class="fa-solid fa-arrow-right"></i></button>
+                        <div class="print-only mt-5 pt-5 border-t border-slate-200 text-sm" data-print-detail="workCicd"></div>
                     </article>
 
-                    <article class="project-card work-card bg-dark/50 p-6 rounded-xl border border-slate-800 border-dashed">
+                    <article class="project-card work-card bg-card p-6 rounded-xl border border-slate-700/50 hover:border-slate-500 transition-all" id="work-lms">
+                        <div class="work-card-head flex flex-col md:flex-row md:items-start md:justify-between gap-2 md:gap-4 mb-4">
+                            <div>
+                                <span class="text-xs font-bold text-primary tracking-widest">LMS</span>
+                                <h4 class="text-xl font-bold text-white mt-1">온라인 교육 LMS 이관·개편</h4>
+                            </div>
+                            <span class="work-meta shrink-0 text-sm text-slate-500 font-medium">2026.02 ~ 2026.06 · 단독</span>
+                        </div>
+                        <p class="text-slate-300 mb-4">다른 계열사가 쓰던 LMS 프로젝트를 넘겨받아 자사 환경에서 운영할 수 있도록 고쳤습니다.</p>
+                        <ul class="list-disc list-inside space-y-2 text-slate-400">
+                            <li>기존 테이블 구조와 이름의 큰 틀은 유지하고, 새로 추가되는 부분과 자사 방식으로 바꿔야 하는 부분을 자사 규칙에 맞게 수정</li>
+                            <li>자체 영상 송출을 Kollus 플레이어로 전환하고, 학습 기록을 별도 테이블로 두어 구간별 시청 비율을 저장하는 차시·구간 학습 기능 구현</li>
+                            <li>O/X·객관식 퀴즈 기능 개발</li>
+                            <li>계열사 법정의무교육에 적용되어 2026년 7월 한 달 <strong class="text-slate-200">505명</strong> 수강</li>
+                        </ul>
+                        <button onclick="openModal('workLms')" class="mt-5 text-sm text-primary hover:text-emerald-400 font-bold flex items-center gap-2 transition-colors print:hidden">상세 경험 보기 <i class="fa-solid fa-arrow-right"></i></button>
+                        <div class="print-only mt-5 pt-5 border-t border-slate-200 text-sm" data-print-detail="workLms"></div>
+                    </article>
+
+                    <div class="work-mini-grid grid md:grid-cols-3 gap-6">
+                        <article class="project-card work-card work-mini bg-card p-6 rounded-xl border border-slate-700/50 hover:border-slate-500 transition-all" id="work-auth">
+                            <div class="work-mini-head mb-3">
+                                <span class="text-xs font-bold text-primary tracking-widest">AUTH</span>
+                                <h4 class="text-lg font-bold text-white mt-1">소셜 로그인 공통 모듈</h4>
+                                <p class="work-meta text-sm text-slate-500 font-medium mt-1">2025.06 완료 · 단독 구현</p>
+                            </div>
+                            <ul class="list-disc list-inside space-y-2 text-sm text-slate-400">
+                                <li>카카오·네이버·구글·Facebook 로그인을 공통 API 프로젝트의 모듈 하나로 구현</li>
+                                <li>캠퍼스별 사이트가 서로 다른 프로젝트로 관리되고 있어, 다른 사이트도 파라미터만 넘겨 쓸 수 있도록 분리</li>
+                                <li>이후 다른 개발자가 이 모듈을 그대로 가져다 회원가입 기능에 적용</li>
+                            </ul>
+                        </article>
+                        <article class="project-card work-card work-mini bg-card p-6 rounded-xl border border-slate-700/50 hover:border-slate-500 transition-all" id="work-bulk">
+                            <div class="work-mini-head mb-3">
+                                <span class="text-xs font-bold text-primary tracking-widest">DATA</span>
+                                <h4 class="text-lg font-bold text-white mt-1">광고 상담신청 자료 일괄 등록</h4>
+                                <p class="work-meta text-sm text-slate-500 font-medium mt-1">2026.04 · 단독</p>
+                            </div>
+                            <ul class="list-disc list-inside space-y-2 text-sm text-slate-400">
+                                <li>필수값 누락과 오타를 걸러내기 위해 임시 저장 후 확인·확정하는 2단계 구조로 만들고 키값으로 중복을 방지</li>
+                                <li>2026년 4월 반영 후 20일간 두 사업부 자료 약 24,300건을 업로드 처리</li>
+                            </ul>
+                        </article>
+                        <article class="project-card work-card work-mini bg-card p-6 rounded-xl border border-slate-700/50 hover:border-slate-500 transition-all" id="work-cert">
+                            <div class="work-mini-head mb-3">
+                                <span class="text-xs font-bold text-primary tracking-widest">EXAM</span>
+                                <h4 class="text-lg font-bold text-white mt-1">민간 자격증 온라인 시험·발급</h4>
+                                <p class="work-meta text-sm text-slate-500 font-medium mt-1">2024.06 ~ 2024.09 · 수강생 화면 단독, 관리자 화면 공동</p>
+                            </div>
+                            <ul class="list-disc list-inside space-y-2 text-sm text-slate-400">
+                                <li>본인인증, 응시, 임시 저장, 답안 제출과 채점, 자격증 발급까지의 흐름 개발</li>
+                                <li>한 시험에 시험지를 여러 벌 등록해 응시자에게 무작위로 배정</li>
+                            </ul>
+                        </article>
+                    </div>
+
+                    <article class="project-card work-card bg-dark/50 p-6 rounded-xl border border-slate-800 border-dashed" id="work-etc">
                         <span class="text-xs font-bold text-primary tracking-widest">OPERATIONS</span>
-                        <h4 class="text-lg font-bold text-white mt-1 mb-3">사내 서비스 운영 및 기능 개발</h4>
-                        <p class="text-slate-400">사내 Backoffice와 Intranet을 유지보수하고, 30건 이상의 마케팅 프로모션 페이지 개발 및 Website Renewal, 외부 API 연동과 운영 중 발생하는 데이터·기능 이슈 대응을 수행했습니다. LMS 자체 플레이어의 Kollus 전환(법정의무교육 <strong class="text-slate-200">505명</strong> 수강에 적용)과 입시박람회 신청·현장 체크인 시스템(<strong class="text-slate-200">699명</strong> 참여 행사에서 실사용)도 개발했습니다.</p>
+                        <h4 class="text-lg font-bold text-white mt-1 mb-3">그 밖의 작업</h4>
+                        <ul class="list-disc list-inside space-y-2 text-sm text-slate-400">
+                            <li>입시박람회 신청자 엑셀 등록, 인트라넷 참석 관리, 행사 당일 현장 체크인 연동 기능 개발(2026.08 ~ 09). <strong class="text-slate-200">699명</strong>이 참여한 실제 행사의 참석 현황 관리에 사용</li>
+                            <li>인덱스가 있는데도 전체를 읽던 쿼리의 원인이 조인 컬럼의 데이터 타입 불일치임을 실행 계획으로 찾아 수정</li>
+                            <li>상담 신청자의 IP가 로드밸런서 주소로 기록되던 문제의 원인을 추적해 수정</li>
+                            <li>S3 파일 다운로드 방식 변경을 7개 프로젝트에 일괄 적용</li>
+                            <li>계열 학원 사이트에 기존 결제 모듈을 이식해 캠퍼스별 온라인 결제 적용</li>
+                            <li>계열 학원 사이트 리뉴얼(2025.09 ~ 10)의 고객용 문의·국비제도 안내 화면 개발, 사이트 이관·통합과 프로모션 페이지 개발 병행</li>
+                            <li>마케팅 상담관리 화면을 대시보드와 목록 중심으로 개편하고 조회 쿼리와 엑셀 다운로드 개선</li>
+                        </ul>
                     </article>
                 </div>
             </div>
@@ -529,9 +623,9 @@
                                 <span class="text-xs font-bold text-primary border border-primary/30 bg-primary/10 rounded-full px-3 py-1">운영 중</span>
                             </div>
                         </div>
-                        <p class="text-slate-300 leading-relaxed mb-5">자체 서버(Self-Hosted) 환경에서 개인 Backend Service들을 직접 배포·운영하고 있습니다.</p>
+                        <p class="text-slate-300 leading-relaxed mb-5">자체 서버(Self-Hosted) 환경에서 Kakao 봇, 기상청 예보 연동 API, 운영 콘솔, MCP 서버 같은 개인 Backend Service를 직접 배포·운영하고 있습니다.</p>
 
-                        <div class="grid md:grid-cols-3 gap-4 mb-5">
+                        <div class="ark-stack-grid grid md:grid-cols-2 xl:grid-cols-4 gap-4 mb-5">
                             <div class="bg-dark/50 p-4 rounded-xl border border-slate-800">
                                 <h4 class="text-primary font-bold mb-2"><i class="fa-solid fa-boxes-stacked mr-2"></i>Runtime</h4>
                                 <p class="text-sm text-slate-400">Docker · PostgreSQL · Nginx · S3-Compatible Object Storage</p>
@@ -544,6 +638,10 @@
                                 <h4 class="text-primary font-bold mb-2"><i class="fa-solid fa-shield-halved mr-2"></i>Verification</h4>
                                 <p class="text-sm text-slate-400">Commit SHA Image · Deploy · Health Check · Rollback</p>
                             </div>
+                            <div class="bg-dark/50 p-4 rounded-xl border border-slate-800">
+                                <h4 class="text-primary font-bold mb-2"><i class="fa-solid fa-chart-line mr-2"></i>Observability</h4>
+                                <p class="text-sm text-slate-400">Prometheus · Grafana · Loki · Alertmanager</p>
+                            </div>
                         </div>
 
                         <ul class="list-disc list-inside space-y-2 text-slate-400">
@@ -551,7 +649,9 @@
                             <li>Git Commit SHA 기반 Container Image 사용</li>
                             <li>공통 CI/CD Template으로 Test → Build → Image → Deploy → Health Check 흐름 구성</li>
                             <li>Gateway / Kakao Service에서 의도적인 Health 실패를 통해 이전 SHA Image 자동 Rollback 실제 검증</li>
-                            <li>restic 기반 매일 암호화 백업(서버 내부 + 외부 클라우드), Healthchecks.io 실패 감시, PostgreSQL 복원 시험 통과</li>
+                            <li>Prometheus · Grafana로 서버 · 컨테이너 · PostgreSQL · 서비스 상태를 수집하고, Nginx 요청 로그를 Loki에 모아 사이트별 트래픽과 오류 비율 확인(2026.11 ~)</li>
+                            <li>Alertmanager 알림을 Slack으로 받고 위험 등급만 KakaoTalk으로 전달, 알림 경로 자체의 중단은 Healthchecks.io로 감시</li>
+                            <li>restic 기반 매일 암호화 백업(PostgreSQL · GitLab · Object Storage, 서버 내부 + 외부 클라우드), Healthchecks.io 실패 감시, PostgreSQL 복원 시험 통과</li>
                             <li>Self-Managed GitLab 버전 업그레이드, 회원가입 차단 · 전체 계정 2FA 강제 후 공개 HTTPS 전환</li>
                         </ul>
 
@@ -577,14 +677,14 @@
                                 <span class="text-xs font-bold text-primary border border-primary/30 bg-primary/10 rounded-full px-3 py-1">운영 중</span>
                             </div>
                         </div>
-                        <p class="text-slate-300 leading-relaxed mb-5">ARK의 서비스 운영 문서 · 주간 수집 결과 · 운영 지식 · 이력 관리를 한 화면에서 확인하고, 운영에 필요한 변경(Kakao 명령·방)만 제한적으로 쓰는 <strong class="text-slate-200">읽기 중심 운영 콘솔</strong>입니다. 2026.09 Admin/Auth Core + Kakao 관리로 시작해, Notion을 끊은 2026.11부터 ARK 전체를 보는 사람 전용 화면으로 확장했습니다.</p>
+                        <p class="text-slate-300 leading-relaxed mb-5">ARK의 서비스 운영 문서 · 주간 수집 결과 · 운영 지식 · 모니터링 요약 · 이력 관리를 한 화면에서 확인하고, 운영에 필요한 변경만 제한적으로 쓰는 <strong class="text-slate-200">읽기 중심 운영 콘솔</strong>입니다. 2026.09 Admin/Auth Core + Kakao 관리로 시작해, Notion을 끊은 2026.11부터 ARK 전체를 보는 사람 전용 화면으로 확장했습니다.</p>
 
                         <div class="space-y-4">
                             <div>
                                 <h4 class="text-white font-bold mb-2">① 인증 · 보안 <span class="text-xs text-slate-500 font-normal">(2026.09 ~)</span></h4>
                                 <ul class="list-disc list-inside space-y-2 text-slate-400">
-                                    <li>Spring Security Session 인증, 역할 기반 메뉴 · API 권한 분리</li>
-                                    <li>TOTP 2FA + Recovery Code, CSRF 방어, 로그인 Rate Limit, 감사 로그</li>
+                                    <li>Spring Security Session 인증, 계정 관리, 역할 · 메뉴별 권한 분리</li>
+                                    <li>TOTP 2FA + Recovery Code, CSRF 방어, 로그인 Rate Limit, 감사 로그 기록 · 조회 화면</li>
                                     <li>신뢰 기기 2FA 기억(토큰 원문 미저장, TOTP 재설정 시 일괄 해제)</li>
                                 </ul>
                             </div>
@@ -592,6 +692,7 @@
                                 <h4 class="text-white font-bold mb-2">② 운영 화면 — 읽기 전용 <span class="text-xs text-slate-500 font-normal">(2026.11 ~)</span></h4>
                                 <ul class="list-disc list-inside space-y-2 text-slate-400">
                                     <li>위키: GitLab API로 운영 지식 · 이력 저장소 문서 트리 · 검색 · 본문(저장소 복제 없이 메모리 캐시 + 예열)</li>
+                                    <li>대시보드: 서비스 상태 · 백업 결과 · 트래픽 · 인증서 만료일 · 알림 기록을 Prometheus에서 읽어 카드와 그래프로 표시</li>
                                     <li>Weekly Intelligence 일정 · 주간 보고서 · 결정 대기, 운영 지식(열린 항목 · 서비스 자산, 민감값은 서버에서 가림)</li>
                                     <li>이력 관리(지원 기록 · 이력서 · 포트폴리오)는 최고 관리자 전용 — 메뉴 숨김 + 서버 권한 검사</li>
                                     <li>공용 DB는 조회 전용 계정 + 별도 Connection Pool로만 읽고, 조회 API는 읽기 요청만 허용함을 테스트로 고정</li>
@@ -600,7 +701,7 @@
                             <div>
                                 <h4 class="text-white font-bold mb-2">③ 쓰기 경계</h4>
                                 <ul class="list-disc list-inside space-y-2 text-slate-400">
-                                    <li>쓰기는 Kakao 명령 · 방 관리뿐 — 화면부터 실제 KakaoTalk 응답까지 운영 환경 E2E 검증</li>
+                                    <li>쓰기는 Kakao 명령 · 방 관리, 계정 · 권한 관리, 학습 답 입력(추가만)으로 한정 — Kakao 관리는 화면부터 실제 KakaoTalk 응답까지 운영 환경 E2E 검증</li>
                                     <li>그 외 모든 변경은 MCP 서버(감사 기록) 또는 GitLab MR로만 — 공개 HTTPS 서비스에 쓰기 길을 늘리지 않기 위한 결정</li>
                                     <li>관리 API 외부 직접 호출 차단, 서비스 간 호출 별도 인증, PostgreSQL / Flyway 운영 Migration, main 병합 시 자동 배포 · Health 실패 시 Rollback</li>
                                 </ul>
@@ -632,7 +733,7 @@
                             <li>Java 21 · Spring Boot 4.1 · Spring AI MCP(Streamable HTTP) · Spring Security Authorization Server(PKCE, Refresh Token 회전)</li>
                             <li>비밀번호 + TOTP 2단계 로그인, DB 인터넷 비공개 · read-only Container · Reverse Proxy 접근 제한</li>
                             <li>호출자·용도별 DB 계정 분리, 모든 쓰기 시도 감사 로그, 재요청 시 중복 없는 멱등(Idempotent) 쓰기</li>
-                            <li>도구 31개 운영(주간 기술 리포트 · 운영 지식 · 이력 관리), main 병합 시 Test → Image → Deploy → Health Check 자동 배포</li>
+                            <li>도구 34개 운영(주간 기술 리포트 · 학습 단원과 답 채점 · 운영 지식 · 이력 관리), main 병합 시 Test → Image → Deploy → Health Check 자동 배포</li>
                         </ul>
                         <button onclick="openModal('arkMcp')" class="mt-5 text-sm text-primary hover:text-emerald-400 font-bold flex items-center gap-2 transition-colors print:hidden">설계·보안 상세 보기 <i class="fa-solid fa-arrow-right"></i></button>
                         <div class="print-only mt-5 pt-5 border-t border-slate-200 text-sm" data-print-detail="arkMcp"></div>
@@ -741,29 +842,23 @@
 
     <script>
         const projectData = {
+            workLegacy: {
+                title: '계열 학원 관리 시스템의 자사 인트라넷 이관',
+                reason: '계열 학원이 Classic ASP·MSSQL로 만든 학원 관리 시스템을 따로 쓰고 있었고, 이를 자사 인트라넷(PHP CodeIgniter·MySQL)으로 옮기는 프로젝트였습니다. 개발 5인이 메뉴를 나눠 맡았고 저는 41개 중 15개를 담당했습니다.',
+                process: '• 기존 시스템의 메뉴 구조와 화면을 그대로 유지하면서, 담당 메뉴를 자사 인트라넷(CodeIgniter) 안에 다시 구현<br>• 담당 메뉴의 ASP 파일과 프로시저·뷰에 있던 MSSQL 쿼리를 MySQL 쿼리로 옮김<br>• 담당 메뉴: 취업률 현황 통계, 권한별·관리자별 메뉴 권한 관리 등',
+                trouble: '메뉴 구조와 화면, 테이블·컬럼 이름은 기존 그대로 두기로 팀에서 정했습니다. 달라진 것은 코드(Classic ASP → CodeIgniter)와 쿼리(MSSQL → MySQL)이며, 제 담당 범위는 전체 시스템이 아니라 맡은 메뉴와 그 쿼리입니다.'
+            },
             workCicd: {
                 title: 'GitLab CI/CD 기반 개발 서버 배포 자동화',
-                reason: '기존 Jenkins 중심의 개발 서버 배포 과정에서 반복적인 대기 시간이 발생했습니다. 개발 서버의 피드백 루프를 줄이기 위해 기존 배포 방식을 분석하고 GitLab CI/CD와 GitLab Runner 기반 Pipeline을 구성했습니다.',
-                process: '• Runner 실행 환경 구성<br>• 변경된 파일을 감지하여 필요한 범위만 배포하도록 Script 구성<br>• SSL 인증서 및 파일 권한 관련 배포 문제 해결<br>• 기존 Jenkins 운영과 충돌하지 않도록 개발 서버 기준으로 적용 범위를 분리',
-                trouble: '개발 서버 기준 최대 약 3분이 소요되던 배포가 약 10~12초로 단축됐습니다. 변경 파일만 필요한 범위에 배포하도록 구성해 반복적인 개발·검증 과정의 대기 시간을 줄였습니다.'
+                reason: '기존 Jenkins 배포가 무겁고 오래 걸려, 개발 서버에서 수정 사항을 확인할 때마다 대기 시간이 생겼습니다. 회의에서 GitLab CI/CD를 소개했고, 바로 반영돼도 문제가 없는 개발 서버에 먼저 적용하기로 해 단독으로 구축했습니다.',
+                process: '• GitLab Runner 기반 Pipeline 구성<br>• 전체 파일을 교체하면 배포 계정과 기존 디렉터리의 소유 계정이 달라 권한 오류가 반복되어, 변경된 파일만 감지해 수정·추가·삭제를 반영하도록 설계<br>• 공통 CI 템플릿으로 12개 프로젝트에 같은 방식 적용<br>• 실서버는 Jenkins를 유지하고 적용 범위를 개발 서버로 한정',
+                trouble: '가장 오래 걸리던 프로젝트 기준 약 3분이 걸리던 배포가 약 10~12초로 줄었습니다. 변경 파일만 반영하는 방식은 권한 오류를 피하려고 택한 설계였고, 시간 단축은 그 결과입니다. 실서버는 코드를 먼저 올려 두고 반영 시점을 따로 정하는 경우가 많아 Jenkins를 유지합니다.'
             },
-            workApi: {
-                title: 'Meta / Google API 기반 마케팅 데이터 자동화',
-                reason: '광고 성과 확인과 상담 정보 입력 과정에서 반복적인 수작업이 발생하고 있었습니다. 외부 광고 플랫폼의 데이터를 사내 시스템과 연결해 실제 업무 흐름을 줄이는 방향으로 기능을 구현했습니다.',
-                process: '• Meta / Google 광고 API 연동 및 광고 성과 데이터 자동 수집<br>• ROAS / ROI 데이터를 사내 Intranet에서 확인할 수 있도록 구현<br>• Meta 수강생 신청 시스템과 사내 상담 시스템 연동<br>• Excel 대량 Upload 기능 개발',
-                trouble: '기능 자체보다 실제 사용자가 데이터를 어디서 확인하고 어떤 정보를 반복 입력하는지에 맞춰 흐름을 구성했습니다. 결과적으로 광고 데이터 확인과 상담 정보 입력 업무 일부를 시스템으로 전환했습니다.'
-            },
-            workLegacy: {
-                title: 'Classic ASP → PHP CodeIgniter 시스템 전환',
-                reason: '5인 개발팀의 백엔드 담당으로 Classic ASP 기반 계열사 시스템을 PHP CodeIgniter MVC 구조로 전환하는 작업에 참여했습니다. 담당 범위는 전체 시스템이 아니라 제가 맡은 기능과 관련 DB 로직입니다.',
-                process: '• 담당 기능을 Controller / Model / View 구조에 맞게 재구성<br>• MSSQL Query 및 Stored Procedure를 MySQL 환경에 맞게 변환<br>• 하드코딩된 레거시 SQL을 유지보수가 용이한 형태로 개선<br>• IDC 파일 서버 기반 데이터를 AWS S3 Object Storage로 이전하는 작업에 참여',
-                trouble: '담당 기능을 MVC 구조에 맞게 재구성하고 관련 Query와 Stored Procedure를 MySQL 환경에 맞게 변환했습니다. 전환 범위를 기능 단위로 나누어 기존 동작과 비교하며 검증했습니다.'
-            },
-            workAuth: {
-                title: 'OAuth 인증 공통화 및 레거시 입력값 검증 로직 정리',
-                reason: '프로젝트별로 반복 구현되던 OAuth 로그인과 입력값 처리 방식 때문에 유지보수 기준이 달라지는 문제가 있었습니다. 반복되는 로직을 공통화해 수정 지점을 줄이는 방향으로 정리했습니다.',
-                process: '• Naver / Kakao / Facebook OAuth 로그인 로직을 공통 Module로 구성<br>• 프로젝트별로 분산된 입력값 검증 로직 공통화<br>• 기존 Legacy 파일에 공통 검증 로직 적용<br>• 사업부별 반복 Business Logic 정리',
-                trouble: '여러 프로젝트에 흩어진 인증·입력값 처리 방식을 공통 모듈로 묶어 수정 지점을 줄이고 유지보수 기준을 정리했습니다.'
+            workLms: {
+                title: '온라인 교육 LMS 이관·개편',
+                reason: '다른 계열사가 쓰던 LMS 프로젝트를 통째로 넘겨받았습니다. 자사 환경에서 운영할 수 있도록 DB와 영상 재생 방식을 고치고 학습 기능을 구현하는 작업을 단독으로 맡았습니다.',
+                process: '• 기존 테이블 구조와 이름의 큰 틀은 유지하고, 새로 추가되는 부분과 자사 방식으로 바꿔야 하는 부분을 자사 규칙에 맞게 수정<br>• 자체 영상 송출을 Kollus 플레이어로 전환<br>• 학습 기록을 별도 테이블로 두어 구간별 시청 비율을 저장하는 차시·구간 학습 기능 구현<br>• O/X·객관식 퀴즈 기능 개발',
+                trouble: '계열사 법정의무교육에 적용되어 2026년 7월 한 달 505명이 수강했습니다. 진도는 학습 기록을 별도 테이블로 두고 구간별 시청 비율을 저장하는 방식으로 구현했습니다.'
             },
             projectV: {
                 title: 'Project V — Self-Hosted Re-platforming',
@@ -774,13 +869,13 @@
             ark: {
                 title: 'ARK — Self-Hosted 백엔드 서비스 운영 환경',
                 reason: '개인 Backend Service를 실제 배포·운영하면서 애플리케이션 외부의 Database, Container, Reverse Proxy, Delivery 흐름까지 이해하고 검증하기 위해 구성한 Self-Hosted 환경입니다.',
-                process: '• Docker · PostgreSQL · Nginx · S3-Compatible Object Storage 구성<br>• GitLab EE Self-Managed · Container Registry · GitLab Runner 운영<br>• Test / Gradle Build용 Runner와 Image Build / Deploy용 Protected Runner 분리<br>• Git Commit SHA 기반 Container Image 사용<br>• 공통 CI/CD Template으로 Test → Build → Image → Deploy → Health Check 흐름 구성',
+                process: '• Docker · PostgreSQL · Nginx · S3-Compatible Object Storage 구성<br>• GitLab EE Self-Managed · Container Registry · GitLab Runner 운영<br>• Test / Gradle Build용 Runner와 Image Build / Deploy용 Protected Runner 분리<br>• Git Commit SHA 기반 Container Image 사용<br>• 공통 CI/CD Template으로 Test → Build → Image → Deploy → Health Check 흐름 구성<br>• Prometheus · Grafana · Loki · Alertmanager로 상태 수집, 사이트별 트래픽 확인, Slack · KakaoTalk 알림 구성(2026.11)',
                 trouble: 'Gateway / Kakao Service에서 의도적인 Health 실패를 발생시켜 이전 SHA Image로 자동 Rollback되는 흐름을 실제 검증했습니다. Rollback은 Application Image 기준이며 DB Migration은 자동 Rollback 대상에 포함하지 않았습니다.'
             },
             controlCenter: {
                 title: 'ARK Control Center — ARK 운영 콘솔',
-                reason: 'ARK 운영에 필요한 정보가 서비스별 DB·GitLab 문서·Notion에 흩어져 있어 한 화면에서 확인할 곳이 없었습니다. 2026.09 Kakao Service 운영용 Admin/Auth Core로 시작해, 2026.11 Notion을 끊으면서 ARK 전체를 보는 사람 전용 화면으로 확장했습니다. 공개 HTTPS로 노출되는 서비스이므로 화면은 읽기 전용으로 두고, 쓰기는 감사 기록이 남는 MCP 서버와 GitLab MR로만 모으는 경계를 설계의 중심에 뒀습니다.',
-                process: '• 인증: Spring Security Session, 역할 기반 권한, TOTP 2FA + Recovery Code, CSRF, Rate Limit, 감사 로그, 신뢰 기기 2FA 기억(토큰 원문 미저장)<br>• 읽기 화면: GitLab API 위키(메모리 캐시 + 예열), Weekly Intelligence 일정·주간 보고서·결정 대기, 운영 지식(열린 항목·자산, 민감값 가림), 이력 관리(최고 관리자 전용)<br>• 데이터 경계: 공용 DB는 조회 전용 계정 + 별도 Connection Pool, 조회 API는 읽기 요청만 허용함을 테스트로 고정<br>• 쓰기: Kakao 명령·방 관리만 — 화면부터 실제 KakaoTalk 응답까지. 관리 API 외부 직접 호출 차단, 서비스 간 호출 별도 인증<br>• 운영: PostgreSQL / Flyway 운영 Migration, 설정이 비어 있으면 앱은 기동하고 해당 화면만 503(부분 장애 격리), main 병합 시 자동 배포 · Health 실패 시 Rollback',
+                reason: 'ARK 운영에 필요한 정보가 서비스별 DB·GitLab 문서·Notion에 흩어져 있어 한 화면에서 확인할 곳이 없었습니다. 2026.09 Kakao Service 운영용 Admin/Auth Core로 시작해, 2026.11 Notion을 끊으면서 ARK 전체를 보는 사람 전용 화면으로 확장했습니다. 공개 HTTPS로 노출되는 서비스이므로 화면은 읽기 중심으로 두고, 그 밖의 쓰기는 감사 기록이 남는 MCP 서버와 GitLab MR로만 모으는 경계를 설계의 중심에 뒀습니다.',
+                process: '• 인증: Spring Security Session, 계정 관리와 역할 · 메뉴별 권한, TOTP 2FA + Recovery Code, CSRF, Rate Limit, 감사 로그, 신뢰 기기 2FA 기억(토큰 원문 미저장)<br>• 읽기 화면: GitLab API 위키(메모리 캐시 + 예열), Weekly Intelligence 일정·주간 보고서·결정 대기, 운영 지식(열린 항목·자산, 민감값 가림), 모니터링 요약(Prometheus 조회), 이력 관리(최고 관리자 전용)<br>• 데이터 경계: 공용 DB는 조회 전용 계정 + 별도 Connection Pool, 조회 API는 읽기 요청만 허용함을 테스트로 고정<br>• 쓰기: Kakao 명령·방 관리, 계정·권한 관리, 학습 답 입력(추가만)으로 한정. Kakao 관리는 화면부터 실제 KakaoTalk 응답까지 검증. 관리 API 외부 직접 호출 차단, 서비스 간 호출 별도 인증<br>• 운영: PostgreSQL / Flyway 운영 Migration, 설정이 비어 있으면 앱은 기동하고 해당 화면만 503(부분 장애 격리), main 병합 시 자동 배포 · Health 실패 시 Rollback',
                 trouble: '화면부터 실제 KakaoTalk 응답까지 운영 환경 E2E를 검증했습니다. 운영 중 PostgreSQL Password의 특수문자가 Docker Compose .env interpolation(변수 치환)으로 변형되어 인증에 실패한 문제를 분리 진단하고, escape 및 Container recreate로 해결했습니다.'
             },
             arkMcp: {
